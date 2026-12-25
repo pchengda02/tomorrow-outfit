@@ -1,0 +1,35 @@
+{
+  "name": "tomorrow-outfit-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "明日穿搭助手 - 每天晚上看第二天通勤天气，从本地衣柜选好明天穿什么",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning dist/server/index.js",
+    "build": "pnpm run build:web && pnpm run build:server",
+    "build:web": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "dev:server": "tsx watch --disable-warning=ExperimentalWarning server/index.ts",
+    "dev:web": "vite"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.8",
+    "hono": "^4.7.0",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
